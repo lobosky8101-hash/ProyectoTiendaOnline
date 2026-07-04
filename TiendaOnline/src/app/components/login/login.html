@@ -1,0 +1,23 @@
+<div class="login-container">
+    <div class="login-card">
+        <h1 class="title">{{ titulo_pagina }}</h1>
+        <p class="subtitle">🛒 Tienda Online</p>
+
+        <div class="input-group">
+            <label>Usuario</label>
+            <input type="text" [(ngModel)]="username" name="username" placeholder="Ingresa tu usuario o email" />
+        </div>
+
+        <div class="input-group">
+            <label>Contraseña</label>
+            <input type="password" [(ngModel)]="password" name="password" placeholder="Ingresa tu contraseña" />
+        </div>
+
+        <button (click)="login()" [disabled]="loading">
+            <span *ngIf="!loading">Entrar</span>
+            <span *ngIf="loading">Ingresando...</span>
+        </button>
+
+        <p class="error" *ngIf="error">{{ error }}</p>
+    </div>
+</div>
